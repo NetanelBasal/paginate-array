@@ -39,7 +39,7 @@ describe('Paginate array', () => {
     });
 
     it('should throw if numItems is not a number', () => {
-      expect(paginateArray(collection, 1, 'string').to.throw(/page must be a numItems/);
+      expect(paginateArray(collection, 1, 'string').to.throw(/numItems must be a number/);
     });
   });
 
