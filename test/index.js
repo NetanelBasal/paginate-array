@@ -25,13 +25,21 @@ describe('Paginate array', () => {
       expect(paginateArray.bind(null, 'string')).to.throw(/Expect array and got string/);
     });
 
-    it('should retrun the correct values', () => {
+    it('should return the correct values', () => {
       const paginate = paginateArray(collection);
       expect(paginate.currentPage).to.equal(1);
       expect(paginate.perPage).to.equal(10);
       expect(paginate.total).to.equal(20);
       expect(paginate.totalPages).to.equal(2);
       expect(paginate.data).to.eql(collection.slice(0, 10));
+    });
+    
+    it('should throw if page is not a number', () => {
+      expect(paginateArray(collection, 'string').to.throw(/page must be a number/);
+    });
+
+    it('should throw if numItems is not a number', () => {
+      expect(paginateArray(collection, 1, 'string').to.throw(/page must be a numItems/);
     });
   });
 
