@@ -25,6 +25,14 @@ describe('Paginate array', () => {
       expect(paginateArray.bind(null, 'string')).to.throw(/Expect array and got string/);
     });
 
+    it('should throw if page not number', () => {
+      expect(paginateArray.bind(null, collection, 'string')).to.throw(/Expect number and got string/);
+    });
+
+    it('should throw if numItems not number', () => {
+      expect(paginateArray.bind(null, collection, 1, 'string')).to.throw(/Expect number and got string/);
+    });
+
     it('should return the correct values', () => {
       const paginate = paginateArray(collection);
       expect(paginate.currentPage).to.equal(1);
