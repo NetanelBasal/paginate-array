@@ -35,6 +35,17 @@ describe('Paginate array', () => {
     });
   });
 
+  it('rejects invalid pagination values', () => {
+    [NaN, Infinity, 0, -1, 1.5, '2x', true, []].forEach(value => {
+      expect(() => paginateArray(collection, value)).to.throw(TypeError, /page/);
+      expect(() => paginateArray(collection, 1, value)).to.throw(TypeError, /numItems/);
+    });
+  });
+
+  it('uses numeric strings consistently', () => {
+    expect(paginateArray(collection, '2', '3').data).to.eql(collection.slice(3, 6));
+  });
+
   it('should return 15 items', () => {
     const paginate = paginateArray(collection, 1, 15);
     expect(paginate.data.length).to.equal(15);
